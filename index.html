@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quilt – Habit Tracker</title>
+<style>
+  body { margin:0; background:#000; color:#f2f2f2; font:16px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width:680px; margin:0 auto; padding:56px 16px 64px; }
+  h1 { font-size:40px; margin:0 0 6px; letter-spacing:-0.5px; }
+  h2 { font-size:19px; margin:32px 0 6px; }
+  p, li { color:#d8d8dc; }
+  a { color:#9fd3ff; }
+  .grid { display:grid; grid-template-columns:repeat(14, 14px); gap:4px; margin:24px 0 8px; }
+  .grid span { width:14px; height:14px; border-radius:4px; background:#1c1c20; }
+  .grid span.on { background:#8b7cf6; }
+</style>
+</head>
+<body>
+<main>
+<h1>Quilt</h1>
+<p>A square for every day you show up.</p>
+<div class="grid" aria-hidden="true" id="g"></div>
+
+<h2>Support</h2>
+<p>Found a bug, have a question or an idea? Email <a href="mailto:per.lilleheier.rohr@icloud.com">per.lilleheier.rohr@icloud.com</a> and you'll get an answer from the person who makes the app.</p>
+
+<h2>Common questions</h2>
+<p><strong>Do I need an account?</strong> No. You can start right away. Sign in with Apple, Google or email from Profile if you want your habits backed up and synced.</p>
+<p><strong>How do I restore Quilt Pro on a new phone?</strong> Open Profile and tap Restore Purchases.</p>
+<p><strong>How do I cancel my subscription?</strong> On your iPhone, go to Settings › Apple Account › Subscriptions › Quilt.</p>
+<p><strong>How do I delete my data?</strong> Profile › Delete account removes your habits and account for good.</p>
+
+<h2>Legal</h2>
+<p><a href="privacy.html">Privacy Policy</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (Apple standard EULA)</a></p>
+</main>
+<script>
+  const g = document.getElementById('g');
+  const on = [1,1,0,1,1,1,0,1,1,1,1,0,1,1, 0,1,1,1,0,1,1,1,1,1,0,1,1,1, 1,1,1,0,1,1,1,1,0,1,1,1,1,1];
+  on.forEach(v => { const s = document.createElement('span'); if (v) s.className = 'on'; g.appendChild(s); });
+</script>
+</body>
+</html>
