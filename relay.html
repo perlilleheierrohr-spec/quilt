@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>relay</title>
+<script>
+// Fetches the files named in ?f=a,b and posts them to the parent window (used to hand files to an upload page).
+(async () => {
+  const p = new URLSearchParams(location.search);
+  const files = (p.get('f') || '').split(',').filter(Boolean);
+  const target = window.parent !== window ? window.parent : window.opener;
+  for (const f of files) {
+    const r = await fetch('marketing/' + f);
+    const buf = await r.arrayBuffer();
+    target.postMessage({__q: 1, name: f, type: r.headers.get('content-type'), buf}, '*', [buf]);
+  }
+  target.postMessage({__q: 1, done: true}, '*');
+})();
+</script>
